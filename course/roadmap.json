@@ -1,0 +1,35 @@
+{
+  "title": "Software engineering from the ground up",
+  "goal": "Understand every layer of a real business system well enough to build, ship and maintain one alone, then lead others who do.",
+  "layers": [
+    { "n": 1, "name": "The machine and the terminal", "question": "Where does my code actually run? What are files, processes and ports?" },
+    { "n": 2, "name": "Programming core", "question": "How do I tell the computer what to do: data, logic, functions, errors?" },
+    { "n": 3, "name": "Data and databases", "question": "Where does information live and how do I ask it questions?" },
+    { "n": 4, "name": "How the web talks", "question": "How do a browser and a server talk: HTTP, requests, JSON?" },
+    { "n": 5, "name": "The back end", "question": "How does a server receive a request, check it and answer?" },
+    { "n": 6, "name": "The front end", "question": "How does a screen show data and react to people?" },
+    { "n": 7, "name": "Users and security", "question": "Who is this, what may they do, and how do we keep attackers out?" },
+    { "n": 8, "name": "Version control", "question": "How do I keep history, undo mistakes and work safely with git?" },
+    { "n": 9, "name": "Testing and debugging", "question": "How do I prove it works, and find out why it doesn't?" },
+    { "n": 10, "name": "Shipping and running", "question": "How does it get onto a real server and stay alive: domains, HTTPS, backups, logs?" },
+    { "n": 11, "name": "Design and architecture", "question": "How do I split a system into parts that are easy to change?" },
+    { "n": 12, "name": "The business of software", "question": "Requirements, estimates, pricing, support and maintenance." }
+  ],
+  "labs": [
+    { "id": "01", "title": "Living in the terminal", "layer": 1, "done_when": "Make folders and files, move, copy, delete and run a script without the mouse." },
+    { "id": "02", "title": "A car-hire price calculator", "layer": 2, "done_when": "A function that prices any hire correctly, proven by tests." },
+    { "id": "03", "title": "Lists of cars: arrays and objects", "layer": 2, "done_when": "Filter, sort and summarise a fleet in code (cheapest 7-seater, total value)." },
+    { "id": "04", "title": "Git: save, break, restore", "layer": 8, "done_when": "Commit work, break it on purpose and get it back with git." },
+    { "id": "05", "title": "Reading HTTP with curl", "layer": 4, "done_when": "Explain the status, headers and body of real requests." },
+    { "id": "06", "title": "A tiny server: GET /cars", "layer": 5, "done_when": "A Node server with no framework returns the fleet as JSON." },
+    { "id": "07", "title": "The server meets SQLite", "layer": 3, "done_when": "/cars reads from a real database." },
+    { "id": "08", "title": "POST /bookings with validation", "layer": 5, "done_when": "Bad input gets a clear error; good input is saved." },
+    { "id": "09", "title": "A page that shows the fleet", "layer": 6, "done_when": "Plain HTML + JS fetches /cars and renders it." },
+    { "id": "10", "title": "A booking form end to end", "layer": 6, "done_when": "A booking made in the browser lands in the database." },
+    { "id": "11", "title": "Automated tests", "layer": 9, "done_when": "One command tests the price logic and the API." },
+    { "id": "12", "title": "Passwords and login, done right", "layer": 7, "done_when": "Hashed passwords, sessions, and a protected route." },
+    { "id": "13", "title": "Bug hunt", "layer": 9, "done_when": "Five planted bugs found with logs and the debugger." },
+    { "id": "14", "title": "Ship it", "layer": 10, "done_when": "The mini system runs on a real server over HTTPS." }
+  ],
+  "after": "Then: React and why it exists, TypeScript, APIs with a framework (Hono), migrations, background jobs, payments (M-Pesa Daraja), caching, monitoring, architecture case studies from his own client systems, estimating and pricing work."
+}

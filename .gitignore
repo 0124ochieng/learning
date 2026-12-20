@@ -1,0 +1,6 @@
+node_modules/
+# private: your conversations with the tutor and your terminal history stay on this PC
+tutor-log/
+workspace/.history/
+*.tmp
+.env

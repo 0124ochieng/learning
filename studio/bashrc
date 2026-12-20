@@ -1,0 +1,9 @@
+# Studio terminal start-up: Git Bash's normal setup, then a calm prompt and
+# a history file the step checks can read.
+[ -f /etc/profile ] && . /etc/profile
+[ -f ~/.bashrc ] && . ~/.bashrc
+export HISTFILE="$STUDIO_HIST" HISTSIZE=5000 HISTFILESIZE=20000 HISTCONTROL=
+shopt -s histappend
+PROMPT_COMMAND='history -a'
+PS1='\n\[\e[2m\]\w\[\e[0m\]\n\[\e[1m\]›\[\e[0m\] '
+cd "$STUDIO_CWD"

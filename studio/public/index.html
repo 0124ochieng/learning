@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>studio</title>
+<link rel="stylesheet" href="/vendor/xterm/xterm/css/xterm.css">
+<link rel="stylesheet" href="/ui/app.css">
+</head>
+<body>
+<div class="dream" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header id="top">
+  <div class="brand"><span class="serif">studio</span><span class="sep">/</span><span id="crumb" class="crumb"></span></div>
+  <div class="top-mid"><div id="stepdots" class="dots"></div></div>
+  <div class="top-right">
+    <span id="level" class="pill" title="Your level, from how you've done on recent steps. It moves as you learn.">level –</span>
+    <button class="ghost" id="btn-backup" title="Commit and push your learning to GitHub">save to github</button>
+    <button class="ghost" id="btn-palette" title="Command palette (Ctrl+K)">⌘ k</button>
+    <button class="ghost" id="btn-tutor" title="Toggle tutor (Ctrl+.)">tutor</button>
+  </div>
+</header>
+
+<main id="shell">
+  <!-- left: the guide -->
+  <aside id="guide" class="panel">
+    <nav class="tabs">
+      <button data-gtab="step" class="on">guide</button>
+      <button data-gtab="notes">notes</button>
+      <button data-gtab="labs">labs</button>
+    </nav>
+    <section id="g-step" class="gpane on"></section>
+    <section id="g-notes" class="gpane"><textarea id="notes" spellcheck="true" placeholder="Your notes for this lab. Saved as you type, and backed up with your learning."></textarea></section>
+    <section id="g-labs" class="gpane"></section>
+  </aside>
+  <div class="split v" data-var="--guide-w" data-min="240" data-max="560"></div>
+
+  <!-- centre: files, editor, preview, terminal -->
+  <section id="work">
+    <div id="upper">
+      <div id="files" class="panel">
+        <div class="phead"><span>files</span><span class="acts"><button title="New file" id="new-file">＋</button><button title="New folder" id="new-dir">▢</button><button title="Refresh" id="refresh-tree">↻</button></span></div>
+        <div id="tree" class="tree"></div>
+      </div>
+      <div class="split v" data-var="--files-w" data-min="120" data-max="360"></div>
+      <div id="editor-wrap" class="panel">
+        <div id="etabs" class="etabs"></div>
+        <div id="editor"><div class="empty-ed serif">open a file, or create one with the terminal</div></div>
+      </div>
+      <div class="split v" data-var="--preview-w" data-min="200" data-max="900" data-invert="1"></div>
+      <div id="preview" class="panel">
+        <div class="phead">
+          <span class="tabs mini"><button data-ptab="view" class="on">preview</button><button data-ptab="out">check output</button></span>
+          <span class="acts"><input id="purl" value="/" spellcheck="false"><button id="preload" title="Reload">↻</button><button id="popen" title="Open in a new tab">↗</button></span>
+        </div>
+        <iframe id="pframe" title="preview"></iframe>
+        <pre id="pout" class="hidden"></pre>
+      </div>
+    </div>
+    <div class="split h" data-var="--term-h" data-min="90" data-max="700" data-invert="1"></div>
+    <div id="lower" class="panel">
+      <div class="phead"><span class="tabs mini"><button class="on">terminal</button></span><span class="acts"><span id="term-state" class="faint"></span><button id="term-clear" title="Clear">⌫</button><button id="term-restart" title="Restart the terminal">↻</button></span></div>
+      <div id="term"></div>
+    </div>
+  </section>
+
+  <div class="split v" data-var="--tutor-w" data-min="260" data-max="720" data-invert="1" id="tutor-split"></div>
+  <!-- right: the tutor -->
+  <aside id="tutor" class="panel">
+    <div class="phead"><span class="serif tname">tutor</span><span class="acts"><span id="t-state" class="faint"></span><button id="t-new" title="Start a fresh conversation">new chat</button></span></div>
+    <div id="msgs" class="msgs"></div>
+    <div class="chips">
+      <button data-ask="explain">explain this step</button>
+      <button data-ask="deeper">go deeper</button>
+      <button data-ask="stuck">i'm stuck</button>
+      <button data-ask="review">review my file</button>
+      <button data-ask="quiz">quiz me</button>
+      <button data-ask="exercise">give me an exercise</button>
+    </div>
+    <form id="ask"><textarea id="q" rows="2" placeholder="Ask anything. Enter to send, Shift+Enter for a new line."></textarea><button type="submit" id="send">send</button></form>
+  </aside>
+</main>
+
+<div id="palette" class="overlay hidden"><div class="pal"><input id="pal-q" placeholder="Type a command…" spellcheck="false"><ul id="pal-list"></ul></div></div>
+<div id="modal" class="overlay hidden"><div class="modal"><div id="modal-body"></div></div></div>
+<div id="toast" class="toast"></div>
+
+<script src="/vendor/xterm/xterm/lib/xterm.js"></script>
+<script src="/vendor/xterm/addon-fit/lib/addon-fit.js"></script>
+<script src="/vendor/monaco/vs/loader.js"></script>
+<script type="module" src="/ui/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>SQL practice · Bolt's</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family:"Space Grotesk"; src:url(/fonts/space-grotesk.woff2) format("woff2"); font-weight:300 700; font-display:swap; }
+@font-face { font-family:"JetBrains Mono"; src:url(/fonts/jetbrains-mono.woff2) format("woff2"); font-weight:100 800; font-display:swap; }
+:root { color-scheme:dark; --bg:#12131a; --panel:#1b1d27; --raise:#262936; --edit:#161821; --line:#2d3040; --ink:#eceef6; --soft:#a6abbe; --accent:#a991ff; --accent-bg:#2c2748; --go:#3ddc91; --go-bg:#14362a; --bad:#ff8d85; --bad-bg:#3d2026; --warn:#ffcb6b; --warn-bg:#3a2f1a; --mono:"JetBrains Mono",Consolas,ui-monospace,monospace; --sans:"Space Grotesk","Segoe UI",system-ui,sans-serif; }
+* { box-sizing:border-box; scrollbar-color:#454a60 transparent; scrollbar-width:thin; }
+body { margin:0; height:100dvh; font:16px/1.6 var(--sans); color:var(--ink); background:var(--bg); display:grid; grid-template-rows:54px minmax(0,1fr) 62px; }
+button { font:inherit; color:inherit; cursor:pointer; border:0; background:none; }
+[hidden] { display:none !important; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+header { display:flex; align-items:center; gap:14px; padding:0 18px; border-bottom:1px solid var(--line); }
+header b { font:700 16px var(--mono); } header b::before { content:"▸ "; color:var(--accent); }
+#crumb { color:var(--soft); font-size:14.5px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+#score { margin-left:auto; color:var(--soft); font:13px var(--mono); white-space:nowrap; }
+.bar { width:130px; height:7px; border-radius:9px; background:var(--raise); overflow:hidden; } .bar i { display:block; height:100%; background:var(--go); border-radius:9px; transition:width .4s; }
+.work { display:grid; grid-template-columns:232px minmax(300px,5fr) minmax(0,7fr); min-height:0; }
+nav { border-right:1px solid var(--line); overflow-y:auto; padding:12px 10px; }
+nav button { display:flex; gap:11px; align-items:center; width:100%; text-align:left; color:var(--soft); padding:8px 10px; border-radius:9px; font-size:14.5px; line-height:1.3; }
+nav button:hover { background:var(--panel); color:var(--ink); }
+nav button[aria-current] { background:var(--accent-bg); color:#fff; font-weight:600; }
+.num { font-family:var(--mono); flex:none; width:25px; height:25px; border-radius:50%; display:grid; place-items:center; font-size:12.5px; font-weight:600; background:var(--raise); color:var(--ink); }
+.num.done { background:var(--go); color:#06281a; }
+#lesson { overflow-y:auto; padding:22px 26px 30px; border-right:1px solid var(--line); }
+#lesson h1 { font-family:var(--mono); font-weight:700; letter-spacing:-.03em; font-size:23px; line-height:1.25; margin:2px 0 4px; } .kick { color:var(--accent); font:600 13px/1.6 var(--mono); margin:0; } .goal { color:var(--soft); margin:0 0 18px; }
+.ask { font-size:17.5px; line-height:1.6; margin:10px 0 16px; }
+code { font-family:var(--mono); font-size:.93em; background:var(--raise); color:#d9ceff; border-radius:5px; padding:2px 6px; overflow-wrap:anywhere; }
+ul { padding-left:20px; } li { margin:5px 0; }
+.mini td { padding:4px 18px 4px 0; }
+.rule, .danger { border-radius:11px; padding:12px 15px; background:var(--panel); border:1px solid var(--line); } .rule code, .danger code { background:none; padding:0; }
+.danger { background:var(--bad-bg); border-color:#6b343a; }
+.tip { color:var(--soft); font-size:14.5px; border-top:1px solid var(--line); padding-top:14px; margin-top:20px; }
+.btn { border-radius:9px; padding:8px 15px; font-weight:600; font-size:14.5px; background:var(--raise); } .btn:hover { background:#343849; }
+.btn.main { background:var(--go); color:#06281a; } .btn.main:hover { background:#63e8a9; }
+.btn.quiet { background:none; color:var(--soft); } .btn.quiet:hover { background:var(--raise); color:var(--ink); }
+.row { display:flex; flex-wrap:wrap; gap:8px; }
+.opts { display:grid; gap:9px; } .opts button { text-align:left; border:1px solid var(--line); background:var(--panel); border-radius:11px; padding:11px 15px; } .opts button:hover { border-color:var(--accent); }
+.opts .right { background:var(--go-bg); border-color:var(--go); } .opts .wrong { background:var(--bad-bg); border-color:var(--bad); }
+.msg { border-radius:11px; padding:11px 15px; margin:0 0 11px; border-left:3px solid; } .msg.ok { background:var(--go-bg); border-color:var(--go); } .msg.no { background:var(--bad-bg); border-color:var(--bad); } .msg.warn { background:var(--warn-bg); border-color:var(--warn); } .msg.hint { background:var(--accent-bg); border-color:var(--accent); white-space:pre-wrap; }
+.msg small { display:block; margin-top:4px; font-family:var(--mono); color:var(--soft); }
+.answer { margin:0 0 12px; white-space:pre-wrap; font-family:var(--mono); font-size:14.5px; background:var(--edit); border:1px solid var(--line); border-radius:11px; padding:12px 15px; }
+#help, #choice { margin-top:14px; }
+.studio { display:grid; grid-template-rows:auto minmax(130px,4fr) auto minmax(0,6fr); min-height:0; min-width:0; background:var(--edit); }
+.tabs { display:flex; overflow-x:auto; background:var(--bg); border-bottom:1px solid var(--line); }
+.tabs button { padding:9px 13px; font:13px/1.6 var(--mono); color:var(--soft); border-right:1px solid var(--line); border-top:2px solid transparent; white-space:nowrap; } .tabs button:hover { color:var(--ink); }
+.tabs [aria-selected=true] { background:var(--edit); color:#fff; border-top-color:var(--accent); } .tabs button:not(:first-child)::before { content:"▦ "; color:#7d84a0; }
+.editor { position:relative; min-height:0; display:grid; grid-template-columns:46px minmax(0,1fr); font:15.5px/27px var(--mono); font-variant-ligatures:none; overflow:hidden; }
+#lines { padding:14px 0; text-align:right; color:#737a96; overflow:hidden; white-space:pre; user-select:none; }
+.code { position:relative; min-width:0; } .code pre, .code textarea { position:absolute; inset:0; margin:0; padding:14px 16px; font:inherit; white-space:pre; border:0; overflow:auto; tab-size:2; letter-spacing:0; }
+.code pre { pointer-events:none; overflow:hidden; } .code textarea { width:100%; height:100%; resize:none; background:none; color:transparent; caret-color:#fff; outline:none; } .code textarea::placeholder { color:#8188a3; } .code textarea::selection { background:#6b5bb066; }
+.editor:focus-within { box-shadow:inset 2px 0 var(--accent); }
+.k { color:#c39bff; } .f { color:#6fc3ff; } .s { color:#b5e28c; } .d { color:#ffb37a; } .o { color:#8fd9e8; } .b { color:#12131a; background:var(--warn); border-radius:3px; }
+.act { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:9px 14px; border-block:1px solid var(--line); background:var(--panel); } .act kbd { margin-left:auto; color:var(--soft); font:12.5px var(--mono); }
+#out { overflow:auto; padding:14px; min-width:0; } .empty { color:var(--soft); margin:2px; }
+#peek { grid-row:2/-1; overflow:auto; padding:14px; }
+.tbl { overflow-x:auto; width:fit-content; min-width:min(100%,320px); max-width:100%; border:1px solid var(--line); border-radius:10px; } table.g { border-collapse:separate; border-spacing:0; width:100%; font:12.5px/1.7 var(--mono); }
+.g th, .g td { padding:6px 9px; text-align:left; white-space:nowrap; border-bottom:1px solid #232633; } .g th { background:var(--raise); font-weight:600; } .g tbody tr:hover td { background:#1f222e; } .g tbody tr:last-child td { border-bottom:0; }
+.g .n { text-align:right; font-variant-numeric:tabular-nums; } .null { color:#8d93aa; font-style:italic; } .count { color:var(--soft); font-size:13.5px; margin:8px 2px 0; }
+footer { display:flex; align-items:center; gap:14px; padding:0 18px; border-top:1px solid var(--line); background:var(--panel); }
+#steps { flex:1; display:flex; gap:6px; } #steps button { flex:1; padding:12px 0; } #steps button::before { content:""; display:block; height:7px; border-radius:9px; background:#3a3f53; } #steps button:hover::before { background:#59607c; } #steps .done::before { background:var(--go); } #steps [aria-current]::before { background:var(--accent); box-shadow:0 0 0 3px #a991ff40; }
+#where { color:var(--soft); font:13px var(--mono); min-width:104px; }
+@media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+@media (max-width:1100px) { .work { grid-template-columns:62px minmax(260px,1fr) minmax(0,1.2fr); } nav button span:last-child { display:none; } nav { padding:12px 7px; } .act kbd { display:none; } }
+@media (max-width:760px) { body { height:auto; min-height:100dvh; grid-template-rows:54px auto 62px; } .work { grid-template-columns:minmax(0,1fr); } nav { display:flex; border:0; border-bottom:1px solid var(--line); overflow-x:auto; } nav button { width:auto; } #lesson { border:0; } .studio { grid-template-rows:auto 200px auto minmax(220px,auto); } #crumb, .bar { display:none; } footer { position:sticky; bottom:0; } #where { display:none; } }
+</style>
+</head>
+<body>
+<header><b>SQL practice</b><span id="crumb"></span><span id="score"></span><div class="bar" aria-hidden="true"><i id="fill"></i></div></header>
+<div class="work">
+  <nav aria-label="Lessons" id="list"></nav>
+  <main id="lesson" tabindex="-1"></main>
+  <section class="studio" aria-label="Editor and result">
+    <div class="tabs" id="tabs" role="tablist" aria-label="Query and tables"></div>
+    <div class="editor" id="editor"><div id="lines" aria-hidden="true"></div><div class="code"><pre id="paint" aria-hidden="true"></pre><textarea id="sql" aria-label="Your SQL query" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Type your query here"></textarea></div></div>
+    <div class="act" id="act"><button class="btn main" id="check">Check my answer</button><button class="btn" id="run">Run</button><button class="btn quiet" id="reset">Start over</button><kbd>Ctrl + Enter</kbd></div>
+    <div id="out" aria-live="polite"></div>
+    <div id="peek" hidden></div>
+  </section>
+</div>
+<footer><button class="btn" id="prev">Back</button><span id="where"></span><div id="steps"></div><button class="btn main" id="next">Next</button></footer>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter((k) => k != null)); return e; };
+const call = async (path, body) => {
+  let r;
+  try { r = await fetch("/api/" + path, body && { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }); }
+  catch { throw new Error("The practice server isn't running. Start it again in Git Bash with: node server.mjs. Your typing is still here."); }
+  if (!r.ok) throw new Error("Something went wrong in the practice server. Check its window for the error.");
+  return r.json();
+};
+const sql = $("#sql"), out = $("#out"), msg = (kind, text, small) => el("p", { className: "msg " + kind, textContent: text }, small ? el("small", { textContent: small }) : null);
+const safely = (fn, box = out) => async () => { try { await fn(); } catch (e) { box.replaceChildren(msg("no", e.message)); } };
+const S = await call("start").catch((e) => { out.append(msg("no", e.message)); throw e; });
+const drafts = {}; let L = null, step = 0; // step 0 is the lesson itself, then one step per exercise
+
+// ---------- editor ----------
+const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+const TOKEN = /('[^'\n]*'?)|(____)|\b(SELECT|FROM|WHERE|AND|OR|NOT|JOIN|LEFT|INNER|ON|GROUP|ORDER|BY|HAVING|LIMIT|DESC|ASC|AS|IS|NULL|IN|LIKE|BETWEEN|DISTINCT|INSERT|INTO|VALUES|UPDATE|SET|DELETE)\b|\b(COUNT|SUM|AVG|MIN|MAX|COALESCE|ROUND)\b|\b(\d+)\b|([=<>!*+\-]+)/gi;
+const colour = (text) => { let html = "", at = 0; for (const m of text.matchAll(TOKEN)) { const c = "sbkfdo"[m.slice(1).findIndex((x) => x !== undefined)]; html += esc(text.slice(at, m.index)) + `<span class="${c}">${esc(m[0])}</span>`; at = m.index + m[0].length; } return html + esc(text.slice(at)); };
+const sync = () => { $("#paint").scrollTop = sql.scrollTop; $("#paint").scrollLeft = sql.scrollLeft; $("#lines").scrollTop = sql.scrollTop; };
+const paint = () => { $("#paint").innerHTML = colour(sql.value) + "\n"; $("#lines").textContent = sql.value.split("\n").map((_, i) => i + 1).join("\n"); sync(); };
+const setSql = (v) => { sql.value = v; paint(); };
+const key = () => `${L?.id}/${step}`, ex = () => L?.exercises[step - 1];
+sql.oninput = () => { drafts[key()] = sql.value; paint(); }; sql.onscroll = sync;
+sql.onkeydown = (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); ($("#check").hidden ? $("#run") : $("#check")).click(); } };
+
+// ---------- results ----------
+function grid({ columns, rows }) {
+  const num = columns.map((_, i) => rows.length > 0 && rows.every((r) => r[i] === null || typeof r[i] === "number"));
+  const wrap = el("div", { className: "tbl", tabIndex: 0 }, el("table", { className: "g" }, el("thead", {}, el("tr", {}, ...columns.map((c, i) => el("th", { textContent: c, scope: "col", className: num[i] ? "n" : "" })))), el("tbody", {}, ...rows.map((r) => el("tr", {}, ...r.map((v, i) => el("td", { textContent: v === null ? "null" : v, className: (v === null ? "null " : "") + (num[i] ? "n" : "") })))))));
+  wrap.setAttribute("role", "region"); wrap.setAttribute("aria-label", "Table"); return wrap;
+}
+const plural = (n) => `${n} row${n === 1 ? "" : "s"}`;
+function result(r) {
+  if (!r.ok) return out.append(msg("no", r.help, r.error && "Database said: " + r.error));
+  for (const w of r.warnings ?? []) out.append(msg("warn", w));
+  if (r.after) out.append(grid(r.after));
+  else if (r.columns.length) out.append(grid(r), el("p", { className: "count", textContent: plural(r.rowCount) + (r.rowCount > r.rows.length ? `, showing the first ${r.rows.length}` : "") }));
+  else out.append(el("p", { className: "count", textContent: `${plural(r.changes)} changed (on a practice copy)` }));
+}
+$("#run").onclick = safely(async () => { const r = await call("run", { sql: sql.value }); out.replaceChildren(); result(r); out.scrollTop = 0; });
+$("#check").onclick = safely(async () => {
+  const e = ex(), at = key(), r = await call("check", { id: e.id, sql: sql.value }); S.progress[e.id] = r.progress; if (at !== key()) return chrome();
+  out.replaceChildren(); if (r.pass) out.append(msg("ok", "Correct! " + (r.note ?? ""))); else if (r.feedback) out.append(msg("no", r.feedback));
+  result(r); out.scrollTop = 0; chrome();
+});
+$("#reset").onclick = () => { delete drafts[key()]; setSql(ex() ? ex().starter ?? "" : L.example); sql.focus(); };
+
+// ---------- tabs: the query, then each table ----------
+function tab(name) {
+  const isQuery = name === "query.sql";
+  $("#tabs").replaceChildren(...["query.sql", ...Object.keys(S.tables)].map((n) => { const b = el("button", { textContent: n }); b.setAttribute("role", "tab"); b.setAttribute("aria-selected", n === name); b.onclick = () => tab(n); return b; }));
+  for (const id of ["#editor", "#act", "#out"]) $(id).hidden = !isQuery;
+  $("#peek").hidden = isQuery; if (!isQuery) $("#peek").replaceChildren(grid(S.tables[name]), el("p", { className: "count", textContent: plural(S.tables[name].rows.length) })); else paint();
+}
+
+// ---------- lesson ----------
+const done = (e) => S.progress[e.id]?.done;
+function chrome() { // everything around the lesson: outline, timeline, progress
+  const all = S.lessons.flatMap((l) => l.exercises), n = all.filter(done).length;
+  $("#score").textContent = `${n} of ${all.length} done`; $("#fill").style.width = `${(n / all.length) * 100}%`;
+  $("#list").replaceChildren(...[...S.lessons, null].map((l) => {
+    const full = l?.exercises.every(done), b = el("button", { title: l?.title ?? "Prove it on the real Bolt's" }, el("span", { className: "num" + (full ? " done" : ""), textContent: full ? "✓" : l?.id ?? "★" }), el("span", { textContent: l?.title ?? "Prove it on the real Bolt's" }));
+    b.setAttribute("aria-label", l ? `Lesson ${l.id}: ${l.title}${full ? ", done" : ""}` : "Final: prove it on the real Bolt's");
+    if (l === L) b.setAttribute("aria-current", "page"); b.onclick = () => go(l?.id ?? "final"); return b;
+  }));
+  const names = L ? ["Lesson", ...L.exercises.map((_, i) => `Exercise ${i + 1}`)] : ["Final"];
+  $("#where").textContent = names[step];
+  $("#steps").replaceChildren(...names.map((t, i) => { const b = el("button", { title: t, className: i && done(L.exercises[i - 1]) ? "done" : "" }); b.setAttribute("aria-label", t); if (i === step) b.setAttribute("aria-current", "step"); b.onclick = () => L && go(L.id, i); return b; }));
+  $("#prev").disabled = L === S.lessons[0] && step === 0; $("#prev").style.opacity = $("#prev").disabled ? .4 : 1; $("#next").hidden = !L;
+  const e = ex(); $("#next").className = "btn" + (!e || done(e) ? " main" : ""); $("#next").textContent = L && step === L.exercises.length ? "Next lesson" : step === 0 ? "Start exercises" : "Next";
+}
+function go(id, to = 0) {
+  L = S.lessons.find((l) => l.id === id) ?? null; step = L ? Math.min(Math.max(to, 0), L.exercises.length) : 0;
+  history.replaceState(null, "", "#" + (L ? `${L.id}/${step}` : "final"));
+  const m = $("#lesson"), e = ex(); m.replaceChildren(); out.replaceChildren(el("p", { className: "empty", textContent: "Your result will show here." }));
+  $("#crumb").textContent = L ? `Lesson ${L.id} · ${L.title}` : "Final";
+  $("#check").hidden = !e || e.kind === "choice"; $("#run").className = "btn" + ($("#check").hidden ? " main" : ""); $("#reset").hidden = !L;
+  if (!L) {
+    m.append(el("p", { className: "kick", textContent: "Final" }), el("h1", { textContent: "Prove it on the real Bolt's" }), el("p", { className: "goal", textContent: "No hints and no checker. Just you and the real database." }),
+      el("div", { innerHTML: `<p>Open Git Bash in <code>apps/bolts</code>, use your <code>q</code> command, and answer these three:</p><ol>${S.final.map((f) => `<li>${f}</li>`).join("")}</ol><p>Before you send each one, ask yourself: <b>does this result make sense?</b> Then paste your commands and results to Claude.</p>` }));
+    setSql("");
+  } else if (!e) {
+    m.append(el("p", { className: "kick", textContent: `Lesson ${L.id}` }), el("h1", { textContent: L.title }), el("p", { className: "goal", textContent: L.goal }), el("div", { innerHTML: L.teach }), el("p", { className: "tip", textContent: "The example is already in the editor. Run it, change something, and run it again." }));
+    setSql(drafts[key()] ?? L.example);
+  } else {
+    const help = el("div", { id: "help" });
+    m.append(el("p", { className: "kick", textContent: `Exercise ${step} of ${L.exercises.length}` }), el("h1", { textContent: L.title }), el("p", { className: "ask", innerHTML: e.ask }));
+    if (e.kind === "choice") {
+      const opts = el("div", { className: "opts" }), say = el("div", { id: "choice" }); say.setAttribute("aria-live", "polite");
+      e.options.forEach((o, i) => { const b = el("button", { textContent: o }); b.onclick = safely(async () => { const r = await call("choose", { id: e.id, choice: i }); for (const x of opts.children) x.className = ""; b.className = r.pass ? "right" : "wrong"; say.replaceChildren(msg(r.pass ? "ok" : "no", r.why)); S.progress[e.id] = r.progress; chrome(); }, say); opts.append(b); });
+      m.append(opts, say, el("p", { className: "tip", textContent: "Not sure? The query is in the editor. Run it and see." }));
+    } else {
+      let shown = 0; const hint = el("button", { className: "btn", textContent: "Hint" }), answer = el("button", { className: "btn quiet", textContent: "Show the answer" }); hint.hidden = !e.hintCount;
+      hint.onclick = safely(async () => { const r = await call("hint", { id: e.id, n: shown }); S.progress[e.id] = r.progress; help.append(msg("hint", r.hint)); if (++shown >= e.hintCount) hint.hidden = true; else hint.textContent = "Another hint"; }, help);
+      answer.onclick = safely(async () => { const r = await call("reveal", { id: e.id }); S.progress[e.id] = r.progress; help.append(msg("hint", "Read it, then type it yourself instead of copying:"), el("pre", { className: "answer", innerHTML: colour(r.solution.replace(/ (FROM|LEFT JOIN|(?<!LEFT )JOIN|WHERE|GROUP BY|HAVING|ORDER BY|LIMIT|VALUES|SET) /g, "\n$1 ")) })); answer.hidden = hint.hidden = true; }, help);
+      m.append(el("div", { className: "row" }, hint, answer), help);
+    }
+    setSql(drafts[key()] ?? S.progress[e.id]?.last ?? e.starter ?? "");
+  }
+  tab("query.sql"); chrome(); m.scrollTop = 0; if (e && e.kind !== "choice" && matchMedia("(min-width:761px)").matches) sql.focus();
+}
+$("#next").onclick = () => { if (step < L.exercises.length) return go(L.id, step + 1); go(S.lessons[S.lessons.indexOf(L) + 1]?.id ?? "final"); };
+$("#prev").onclick = () => { if (step) return go(L.id, step - 1); const p = L ? S.lessons[S.lessons.indexOf(L) - 1] : S.lessons.at(-1); if (p) go(p.id, p.exercises.length); };
+const [hid, hstep] = location.hash.slice(1).split("/");
+if (hid === "final" || S.lessons.some((l) => l.id === hid)) go(hid, Number(hstep) || 0);
+else { const l = S.lessons.find((x) => !x.exercises.every(done)); const i = l ? l.exercises.findIndex((x) => !done(x)) : 0; go(l?.id ?? "final", i ? i + 1 : 0); }
+</script>
+</body>
+</html>

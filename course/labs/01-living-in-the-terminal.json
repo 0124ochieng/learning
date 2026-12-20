@@ -1,0 +1,108 @@
+{
+  "id": "01",
+  "title": "Living in the terminal",
+  "track": "The machine and the terminal",
+  "level": 1,
+  "minutes": 90,
+  "summary": "Move around, create, change, delete and run things using only the keyboard.",
+  "intro": "<p>Every server you will ever rent has no mouse and no windows. Just a terminal. Developers live here because it is fast, exact and the same everywhere.</p><p>This terminal runs <b>bash</b>, the same shell as a Linux server, so everything you learn here works when you ship Bolt's to the cloud.</p>",
+  "starter": {
+    "junk/old-notes.txt": "notes nobody needs\n",
+    "junk/draft.txt": "a draft to throw away\n"
+  },
+  "steps": [
+    {
+      "id": "01-1",
+      "title": "Where am I?",
+      "guide": "<p>The terminal is always standing <b>inside one folder</b>, called the <i>working directory</i>. Two commands tell you where you are and what's around you:</p><table class=\"mini\"><tr><td><code>pwd</code></td><td><b>p</b>rint <b>w</b>orking <b>d</b>irectory: the folder you're in</td></tr><tr><td><code>ls</code></td><td><b>l</b>i<b>s</b>t what's in it</td></tr><tr><td><code>ls -la</code></td><td>list <b>a</b>ll (even hidden files) in <b>l</b>ong form: sizes, dates</td></tr></table><p>The <code>-la</code> part is called a <b>flag</b>. Flags change how a command behaves. Almost every command has them.</p>",
+      "task": "<p>Click the terminal below and run <code>pwd</code>, then <code>ls</code>, then <code>ls -la</code>. Look at what each one shows. Then press <b>Check</b>.</p>",
+      "hints": ["Type the command and press Enter.", "Run all three: pwd, ls and ls -la."],
+      "checks": [
+        { "type": "history", "match": "(^|[;&|]\\s*)pwd\\b", "label": "ran pwd", "msg": "Run pwd in the terminal first." },
+        { "type": "history", "match": "(^|[;&|]\\s*)ls\\s+-[a-z]*a", "label": "ran ls -la", "msg": "Run ls -la too (that's ls with the -la flag)." }
+      ]
+    },
+    {
+      "id": "01-2",
+      "title": "Make a folder, walk into it",
+      "guide": "<p><code>mkdir name</code> <b>m</b>a<b>k</b>es a <b>dir</b>ectory (folder). <code>cd name</code> <b>c</b>hanges <b>d</b>irectory: you step into it.</p><table class=\"mini\"><tr><td><code>cd ..</code></td><td>go up one level, to the parent folder</td></tr><tr><td><code>cd ~</code></td><td>go to your home folder</td></tr><tr><td><code>cd -</code></td><td>go back to where you just were</td></tr></table><p>Press <b>Tab</b> while typing a name and bash completes it for you. Professionals barely type full names.</p>",
+      "task": "<p>Make a folder called <code>bolts</code>, <code>cd</code> into it, run <code>pwd</code> to prove where you are, then come back up with <code>cd ..</code></p>",
+      "hints": ["mkdir bolts", "cd bolts, then pwd, then cd .."],
+      "solution": "mkdir bolts\ncd bolts\npwd\ncd ..",
+      "checks": [
+        { "type": "exists", "path": "bolts", "dir": true, "label": "bolts folder", "msg": "There's no folder called bolts yet." },
+        { "type": "history", "match": "(^|[;&|]\\s*)cd\\s+(\\./)?bolts", "label": "cd into it", "msg": "Step into the folder with cd bolts." },
+        { "type": "history", "match": "(^|[;&|]\\s*)cd\\s+\\.\\.", "label": "came back up", "msg": "Come back up with cd .." }
+      ]
+    },
+    {
+      "id": "01-3",
+      "title": "Create files and write into them",
+      "guide": "<p><code>touch file</code> creates an empty file. To put text in, use <code>echo</code> with a <b>redirect</b>:</p><pre>echo \"hello\" &gt; file.txt    # &gt;  replaces the file's content\necho \"again\" &gt;&gt; file.txt   # &gt;&gt; adds a line at the end</pre><p>Careful: one <code>&gt;</code> wipes what was there. Two <code>&gt;&gt;</code> appends. This difference has destroyed real data, so it's worth remembering.</p>",
+      "task": "<p>Create <code>bolts/cars.txt</code> with two lines, using only the terminal:</p><pre>KDA 101A Nissan Note 4\nKDC 303C Toyota Noah 7</pre>",
+      "hints": ["Write the first line with >, the second with >>.", "echo \"KDA 101A Nissan Note 4\" > bolts/cars.txt"],
+      "solution": "echo \"KDA 101A Nissan Note 4\" > bolts/cars.txt\necho \"KDC 303C Toyota Noah 7\" >> bolts/cars.txt",
+      "checks": [
+        { "type": "file", "path": "bolts/cars.txt", "match": "^KDA 101A Nissan Note 4\\s*\\n", "label": "first line", "msg": "The first line should be exactly: KDA 101A Nissan Note 4" },
+        { "type": "file", "path": "bolts/cars.txt", "match": "^KDC 303C Toyota Noah 7\\s*$", "label": "second line", "msg": "The second line should be exactly: KDC 303C Toyota Noah 7 (did you use >> for it?)" },
+        { "type": "history", "match": ">>", "label": "used >>", "msg": "Add the second line from the terminal with >>." }
+      ]
+    },
+    {
+      "id": "01-4",
+      "title": "Read files, and pipes",
+      "guide": "<table class=\"mini\"><tr><td><code>cat file</code></td><td>print a whole file</td></tr><tr><td><code>head -n 1 file</code></td><td>the first line(s)</td></tr><tr><td><code>wc -l file</code></td><td>count lines</td></tr><tr><td><code>grep word file</code></td><td>only lines containing <i>word</i></td></tr></table><p>The <b>pipe</b> <code>|</code> sends one command's output into the next. Small tools chained together answer big questions:</p><pre>cat bolts/cars.txt | grep Toyota | wc -l</pre><p>That reads: print the cars, keep only Toyotas, count them.</p>",
+      "task": "<p>Add a third car (<code>KDE 505E Nissan Van 13</code>). Then use one pipe to count how many <b>Nissan</b> cars are in the file. The answer should be 2.</p>",
+      "hints": ["Append with >>, then use grep Nissan and wc -l joined with |.", "grep Nissan bolts/cars.txt | wc -l"],
+      "checks": [
+        { "type": "file", "path": "bolts/cars.txt", "match": "^KDE 505E Nissan Van 13", "label": "third car", "msg": "Add the line KDE 505E Nissan Van 13 to bolts/cars.txt." },
+        { "type": "history", "match": "grep\\s+[\"']?Nissan[^\\n]*\\|\\s*wc\\s+-l|\\|\\s*grep\\s+[\"']?Nissan[\"']?\\s*\\|\\s*wc", "label": "piped grep into wc", "msg": "Count with a pipe: grep for Nissan, then | wc -l." }
+      ]
+    },
+    {
+      "id": "01-5",
+      "title": "Copy, move and rename",
+      "guide": "<table class=\"mini\"><tr><td><code>cp a b</code></td><td>copy a to b</td></tr><tr><td><code>mv a b</code></td><td>move a to b. Also how you <b>rename</b>: there is no rename command</td></tr><tr><td><code>mv a folder/</code></td><td>move a into a folder</td></tr></table><p>Paths can be <b>relative</b> (from where you stand: <code>bolts/cars.txt</code>) or <b>absolute</b> (from the very top: <code>/c/Users/...</code>).</p>",
+      "task": "<p>Make a backup copy of <code>bolts/cars.txt</code> called <code>cars-backup.txt</code>, make a folder <code>bolts/archive</code>, and move the backup into it. You should end with <code>bolts/archive/cars-backup.txt</code>.</p>",
+      "hints": ["Three commands: cp, mkdir, mv.", "cp bolts/cars.txt bolts/cars-backup.txt"],
+      "checks": [
+        { "type": "exists", "path": "bolts/archive/cars-backup.txt", "dir": false, "label": "backup in archive", "msg": "bolts/archive/cars-backup.txt isn't there yet." },
+        { "type": "missing", "path": "bolts/cars-backup.txt", "label": "moved, not copied twice", "msg": "There's still a cars-backup.txt in bolts/: move it, don't copy it." },
+        { "type": "file", "path": "bolts/archive/cars-backup.txt", "match": "KDE 505E", "label": "backup is complete", "msg": "The backup doesn't have all three cars. Copy again after adding the third." }
+      ]
+    },
+    {
+      "id": "01-6",
+      "title": "Deleting, with care",
+      "guide": "<p><code>rm file</code> deletes a file. <code>rm -r folder</code> deletes a folder and everything in it (<b>r</b>ecursively).</p><p><b>There is no Recycle Bin here.</b> Deleted means gone. That's why professionals run <code>ls</code> on a path before they <code>rm</code> it, and never type <code>rm -rf</code> on a path they haven't looked at.</p>",
+      "task": "<p>Look inside the <code>junk</code> folder first, then delete the whole folder.</p>",
+      "hints": ["ls junk, then rm -r junk"],
+      "checks": [
+        { "type": "history", "match": "(^|[;&|]\\s*)ls\\b[^\\n]*junk", "label": "looked first", "msg": "Look before you delete: run ls junk first." },
+        { "type": "missing", "path": "junk", "label": "junk deleted", "msg": "The junk folder is still there." }
+      ]
+    },
+    {
+      "id": "01-7",
+      "title": "Run a program",
+      "guide": "<p>A terminal runs programs by name. <code>node -v</code> asks Node.js its version. <code>node file.js</code> runs a JavaScript file.</p><p>You can write a one-line program from the terminal:</p><pre>echo 'console.log(\"Hello\")' &gt; hello.js\nnode hello.js</pre><p>Notice the single quotes outside and double quotes inside. Quotes inside quotes is a classic beginner trap.</p>",
+      "task": "<p>Create <code>bolts/hello.js</code> that prints <code>Karibu Bolt's</code>, and run it. You may write it from the terminal or in the editor above.</p>",
+      "hints": ["console.log(\"Karibu Bolt's\") inside the file.", "In the editor: right-click the bolts folder area, or create it with touch bolts/hello.js and open it."],
+      "checks": [
+        { "type": "run", "cmd": "node bolts/hello.js", "match": "Karibu Bolt's", "label": "prints Karibu", "msg": "node bolts/hello.js should print: Karibu Bolt's" },
+        { "type": "history", "match": "node\\s+\\S*hello\\.js", "label": "you ran it", "msg": "Run it yourself in the terminal: node bolts/hello.js" }
+      ]
+    },
+    {
+      "id": "01-8",
+      "title": "Find things fast",
+      "guide": "<table class=\"mini\"><tr><td><code>find . -name \"*.txt\"</code></td><td>find files by name, from here (<code>.</code>) down</td></tr><tr><td><code>grep -r Toyota .</code></td><td>search inside every file, recursively</td></tr><tr><td><code>history</code></td><td>everything you've typed</td></tr><tr><td><b>Ctrl+R</b></td><td>search your history as you type</td></tr></table><p>On a server with thousands of files, these are how you find a config or a log line in seconds.</p>",
+      "task": "<p>Use <code>find</code> to list every <code>.txt</code> file in the lab, then use <code>grep -r</code> to find which files mention <code>Toyota</code>.</p>",
+      "hints": ["find . -name \"*.txt\"", "grep -r Toyota ."],
+      "checks": [
+        { "type": "history", "match": "find\\s+\\S+\\s+-i?name", "label": "used find", "msg": "Use find with -name to list the .txt files." },
+        { "type": "history", "match": "grep\\s+-[a-zA-Z]*r[a-zA-Z]*\\s", "label": "used grep -r", "msg": "Search inside files with grep -r." }
+      ]
+    }
+  ]
+}
