@@ -37,13 +37,18 @@
           "lastCheck": "2026-12-20T10:39:48.578Z"
         },
         "01-7": {
-          "tries": 1,
+          "tries": 2,
           "hints": 0,
           "startedAt": "2026-12-20T10:39:37.353Z",
-          "lastCheck": "2026-12-20T10:44:47.064Z"
+          "lastCheck": "2026-12-20T11:00:40.111Z"
+        },
+        "01-8": {
+          "tries": 0,
+          "hints": 0,
+          "startedAt": "2026-12-20T11:00:43.654Z"
         }
       },
-      "currentStep": "01-7"
+      "currentStep": "01-8"
     }
   },
   "current": "01",

@@ -10,7 +10,7 @@ Double-click `start.cmd`, or run:
 npm start
 ```
 
-Then open http://localhost:4600. The server stops by itself a few minutes after the last tab closes, so nothing keeps running in the background.
+Then open http://127.0.0.1:4600 (the desktop shortcut does all of this for you). The server stops by itself a few minutes after the last tab closes, so nothing keeps running in the background.
 
 First time on a new computer: install [Node.js](https://nodejs.org) and [Git for Windows](https://git-scm.com), then `npm install`. The tutor uses the [Claude Code](https://claude.com/claude-code) command line (`claude`), signed in to my own account.
 

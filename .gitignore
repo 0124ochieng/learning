@@ -4,3 +4,4 @@ tutor-log/
 workspace/.history/
 *.tmp
 .env
+studio/server.log
