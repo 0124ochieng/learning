@@ -1,0 +1,4 @@
+Written Notes
+
+Print working directory: pwd
+Move backup the home folder: cd..

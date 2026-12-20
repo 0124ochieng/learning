@@ -156,7 +156,7 @@ function renderLabs() {
 function busy(title, text) { $("#modal-body").innerHTML = `<h2>${esc(title)}</h2><div class="orbit"></div><p>${esc(text)}</p>`; $("#modal").classList.remove("hidden"); }
 const closeModal = () => $("#modal").classList.add("hidden");
 async function generateLab(goal) {
-  busy("Writing your next lab", "Your tutor is reading your record and your code, then writing a lab pitched at your level. This takes one to three minutes.");
+  busy("Writing your next lab", "Your tutor is reading your record and your code, then writing a lab pitched at your level. This takes a few minutes (up to about six).");
   try { const r = await api("/api/generate/lab", { method: "POST", body: { goal } }); closeModal(); await loadState(); await openLab(r.lab.id); toast(`Lab ${r.lab.id} is ready: ${r.lab.title}`); }
   catch (e) { $("#modal-body").innerHTML = `<h2>That didn't work</h2><p>${esc(e.message)}</p><div class="actions"><button class="btn" onclick="document.getElementById('modal').classList.add('hidden')">close</button></div>`; }
 }

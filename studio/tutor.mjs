@@ -28,7 +28,7 @@ function claude(args, prompt, { onText, onDone, onError }) {
     }
   });
   p.stderr.on("data", (d) => (err += d));
-  p.on("close", (code) => (final && !final.is_error ? onDone?.(final) : onError?.(final?.result || err.trim() || `tutor exited with code ${code}`)));
+  p.on("close", (code) => (final && !final.is_error ? onDone?.(final) : onError?.(final ? `${final.subtype || "error"}: ${final.result || ""}` : err.trim() || `tutor exited with code ${code}`)));
   p.stdin.end(prompt);
   return p;
 }
@@ -119,7 +119,7 @@ function oneShot(prompt) {
   return new Promise((ok, bad) => {
     const args = ["--output-format", "stream-json", "--verbose", "--allowedTools", "Read", "Glob", "Grep"];
     if (process.env.TUTOR_MODEL) args.push("--model", process.env.TUTOR_MODEL);
-    claude(args, prompt, { onDone: (r) => ok(r.result), onError: bad });
+    claude(args, prompt, { onDone: (r) => ok(r.result), onError: (e) => bad(new Error(String(e).slice(0, 800))) });
   });
 }
 
